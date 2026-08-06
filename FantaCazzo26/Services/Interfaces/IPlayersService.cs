@@ -4,7 +4,7 @@ namespace FantaCazzo26.Services.Interfaces
 {
     public interface IPlayersService
     {
-        Task<List<Player>> LoadPlayers(string percorso);
+        Task<List<Player>> LoadPlayers(IFormFile file);
 
         Task<List<Player>> FindBySquad(string squad);
 

@@ -1,0 +1,31 @@
+@model FantaCazzo26.Models.LoginViewModel
+
+<h2>Login Admin</h2>
+
+<form asp-action="Login" method="post">
+
+    <div>
+        <label>Username</label>
+        <input asp-for="Username" />
+    </div>
+
+
+    <div>
+        <label>Password</label>
+        <input asp-for="Password" type="password"/>
+    </div>
+
+
+    <button type="submit">
+        Accedi
+    </button>
+
+</form>
+
+
+@if(ViewBag.Error != null)
+{
+    <p style="color:red">
+        @ViewBag.Error
+    </p>
+}

@@ -1,0 +1,463 @@
+@model FantaCazzo26.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1>
+                ⚽ FantaCazzo26
+            </h1>
+            <p class="text-muted">
+                Benvenuto @User.Identity?.Name
+            </p>
+        </div>
+        
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="card shadow-sm mt-4">
+                <div class="card-header">
+                    <h4>
+                        📂 Caricamento giocatori
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Players"
+                          asp-action="LoadPlayers"
+                          method="post"
+                          enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Seleziona lista giocatori CSV
+                            </label>
+                            <input type="file"
+                                   name="file"
+                                   accept=".csv"
+                                   class="form-control"/>
+                        </div>
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Carica giocatori
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <!-- STATISTICHE -->
+    <a class="btn btn-outline-primary"
+       asp-controller="PlayersPage"
+       asp-action="Index">
+
+        Lista giocatori
+
+    </a>
+    <div class="row mb-4">
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Giocatori caricati
+                    </h5>
+
+                    <h2>
+                        @Model.TotalPlayers
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Partecipanti
+                    </h5>
+
+                    <h2>
+                        @Model.TotalTeams
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center">
+
+                    <h5>
+                        Accesso
+                    </h5>
+
+                    <h2>
+
+                        @if(User.IsInRole("Admin"))
+                        {
+                            <span class="text-danger">
+                                Admin
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="text-primary">
+                                Guest
+                            </span>
+                        }
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <!-- ROSE -->
+
+    <h2 class="mb-3">
+        🏆 Rose partecipanti
+    </h2>
+
+
+
+    @if(Model.Squads != null && Model.Squads.Any())
+    {
+
+        foreach(var squad in Model.Squads)
+        {
+
+
+            <div class="card shadow-sm mb-4">
+
+
+                <div class="card-header">
+
+
+                    <div class="d-flex justify-content-between">
+
+
+                        <div>
+
+                            <h4>
+                                @squad.Name
+                            </h4>
+
+
+                            <small>
+                                Presidente:
+                                <b>
+                                    @squad.President
+                                </b>
+                            </small>
+
+                        </div>
+
+
+                        <div>
+
+                            <h5>
+                                💰 @squad.Credits crediti
+                            </h5>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div class="card-body">
+
+
+                    <!-- NUMERO GIOCATORI -->
+
+
+                    <div class="row mb-3">
+
+
+                        <div class="col">
+                            🧤 Portieri:
+                            @squad.NumGk / 3
+                        </div>
+
+
+                        <div class="col">
+                            🛡 Difensori:
+                            @squad.NumDef / 8
+                        </div>
+
+
+                        <div class="col">
+                            ⚽ Centrocampisti:
+                            @squad.NumMid / 8
+                        </div>
+
+
+                        <div class="col">
+                            🔥 Attaccanti:
+                            @squad.NumStr / 6
+                        </div>
+
+
+                    </div>
+
+
+
+
+                    <hr/>
+
+
+
+                    <!-- GIOCATORI -->
+
+
+                    <h5>
+                        Rosa
+                    </h5>
+
+
+                    @if(squad.Acquisitions != null &&
+                       squad.Acquisitions.Any())
+                    {
+
+                        <table class="table table-striped">
+
+
+                            <thead>
+
+                            <tr>
+
+                                <th>
+                                    Giocatore
+                                </th>
+
+
+                                <th>
+                                    Ruolo
+                                </th>
+
+
+                                <th>
+                                    Prezzo acquisto
+                                </th>
+
+
+                            </tr>
+
+                            </thead>
+
+
+
+                            <tbody>
+
+
+                            @foreach(var acquisition in squad.Acquisitions)
+                            {
+
+                                <tr>
+
+
+                                    <td>
+                                        @acquisition.Player.Name
+                                    </td>
+
+
+                                    <td>
+                                        @acquisition.Player.Role
+                                    </td>
+
+
+                                    <td>
+                                        @acquisition.AcquisitionPrice
+                                    </td>
+
+
+                                </tr>
+
+                            }
+
+
+                            </tbody>
+
+
+                        </table>
+
+                    }
+                    else
+                    {
+
+                        <p class="text-muted">
+                            Nessun giocatore acquistato
+                        </p>
+
+                    }
+
+
+
+                    @if(User.IsInRole("Admin"))
+                    {
+
+                        <div class="mt-3">
+
+                            <button class="btn btn-warning">
+                                ✏ Modifica rosa
+                            </button>
+
+                        </div>
+
+                    }
+
+
+
+                </div>
+
+
+            </div>
+
+
+        }
+
+
+    }
+    else
+    {
+
+        <div class="alert alert-info">
+
+            Nessuna squadra presente
+
+        </div>
+
+    }
+
+
+
+
+
+
+    <!-- TRASFERIMENTI -->
+
+
+    <h2 class="mt-5">
+        🔄 Ultimi trasferimenti
+    </h2>
+
+
+
+    @if(Model.LatestTransfers != null &&
+       Model.LatestTransfers.Any())
+    {
+
+
+        <table class="table table-hover">
+
+
+            <thead>
+
+            <tr>
+
+                <th>
+                    Giocatore
+                </th>
+
+
+                <th>
+                    Squadra
+                </th>
+
+
+                <th>
+                    Prezzo
+                </th>
+
+
+            </tr>
+
+            </thead>
+
+
+
+            <tbody>
+
+
+            @foreach(var transfer in Model.LatestTransfers)
+            {
+
+                <tr>
+
+
+                    <td>
+                        @transfer.Player.Name
+                    </td>
+
+
+                    <td>
+                        @transfer.Squad.Name
+                    </td>
+
+
+                    <td>
+                        @transfer.AcquisitionPrice
+                    </td>
+
+
+                </tr>
+
+            }
+
+
+            </tbody>
+
+
+        </table>
+
+
+    }
+    else
+    {
+
+        <p>
+            Nessun trasferimento effettuato
+        </p>
+
+    }
+
+
+
+</div>

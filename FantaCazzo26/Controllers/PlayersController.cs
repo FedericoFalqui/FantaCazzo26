@@ -6,7 +6,7 @@ using FantaCazzo26.Services.Interfaces;
 namespace FantaCazzo26.Controllers{
     [ApiController]
     [Route("players")]
-    public class PlayersController : ControllerBase
+    public class PlayersController : Controller
     {
         private readonly IPlayersService _playersService;
 
@@ -17,32 +17,45 @@ namespace FantaCazzo26.Controllers{
 
 
         [HttpPost("load-players")]
-        public async Task<IActionResult> LoadPlayers([FromQuery(Name = "percorso")] string percorso)
+        public async Task<IActionResult> LoadPlayers(IFormFile file)
         {
             try
             {
-                List<Player> players = await _playersService.LoadPlayers(percorso);
+                if (file == null || file.Length == 0)
+                {
+                    TempData["Error"] = "File non valido";
+                    return RedirectToAction("Index", "Dashboard");
+                }
 
-                if (players.Count > 0)
+
+                List<Player> players = await _playersService.LoadPlayers(file);
+
+
+                /*if (players.Count > 0)
                 {
-                    return Ok(new 
-                    { 
-                        message = "Giocatori caricati con successo" 
+                    return Ok(new
+                    {
+                        message = "Giocatori caricati con successo",
+                        count = players.Count
                     });
                 }
-                else
+
+
+                return Ok(new
                 {
-                    return Ok(new 
-                    { 
-                        message = "Non è stato letto niente" 
-                    });
-                }
+                    message = "Non è stato letto niente"
+                });*/
+                TempData["Success"] = 
+                    $"Caricati {players.Count} giocatori";
+
+
+                return RedirectToAction("Index", "Dashboard");
             }
-            catch (FileNotFoundException)
+            catch (Exception e)
             {
-                return NotFound(new
+                return BadRequest(new
                 {
-                    message = "File non trovato"
+                    message = e.Message
                 });
             }
         }

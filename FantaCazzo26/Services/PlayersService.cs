@@ -15,26 +15,32 @@ namespace FantaCazzo26.Services
         }
 
 
-        public async Task<List<Player>> LoadPlayers(string percorso)
+        public async Task<List<Player>> LoadPlayers(IFormFile file)
         {
             List<Player> lista = new();
 
 
-            using StreamReader file = new StreamReader(percorso);
-
-            // Salta intestazione CSV
-            await file.ReadLineAsync();
+            using StreamReader reader = new StreamReader(file.OpenReadStream());
 
 
-            while (!file.EndOfStream)
+            // Salto intestazione CSV
+            await reader.ReadLineAsync();
+
+
+            while (!reader.EndOfStream)
             {
-                string? linea = await file.ReadLineAsync();
+                string? linea = await reader.ReadLineAsync();
+
 
                 if (string.IsNullOrWhiteSpace(linea))
                     continue;
 
 
                 string[] riga = linea.Split(';');
+
+
+                if (riga.Length < 4)
+                    continue;
 
 
                 Player player = new Player
@@ -54,6 +60,7 @@ namespace FantaCazzo26.Services
 
 
             await _context.SaveChangesAsync();
+
 
             return lista;
         }

@@ -22,4 +22,7 @@ public class Squad
     public int NumStr { get; set; }
 
     public int Credits { get; set; }
+    
+    public ICollection<Acquisition> Acquisitions { get; set; } = new List<Acquisition>();
+
 }

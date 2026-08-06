@@ -1,8 +1,71 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container mt-5">
+
+    <div class="text-center">
+
+        <h1 class="display-4">
+            ⚽ FantaCazzo26
+        </h1>
+
+        <p class="lead">
+            Gestione dell'asta del Fantacalcio
+        </p>
+
+    </div>
+
+    <hr/>
+
+    <div class="row mt-5">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>🔐 Admin</h3>
+
+                    <p>
+                        Gestione completa dell'applicazione
+                    </p>
+
+                    <a asp-controller="Account" asp-action="Login">
+                        🔐 Accedi come Admin
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>👀 Ospite</h3>
+
+                    <p>
+                        Consulta giocatori, rose e classifiche
+                    </p>
+
+                    <a class="btn btn-success btn-lg"
+                       asp-controller="Guest"
+                       asp-action="Index">
+                        Entra
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
 </div>
