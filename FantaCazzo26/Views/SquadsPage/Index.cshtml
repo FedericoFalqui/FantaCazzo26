@@ -1,0 +1,231 @@
+@model List<FantaCazzo26.Models.ViewModels.SquadViewModel>
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>👥 Partecipanti</h1>
+            <p class="text-muted">
+                Gestione delle squadre del fantacalcio
+            </p>
+        </div>
+
+        <div>
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="btn btn-secondary">
+                ← Dashboard
+            </a>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="SquadsPage"
+                   asp-action="Create"
+                   class="btn btn-success">
+                    ➕ Aggiungi partecipante
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- MESSAGGIO -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+
+            @TempData["Success"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+            </button>
+
+        </div>
+    }
+
+
+    <!-- PARTECIPANTI -->
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            Non ci sono ancora partecipanti.
+        </div>
+    }
+    else
+    {
+
+        <div class="row g-4">
+
+            @foreach (var squad in Model)
+            {
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <!-- CARD HEADER -->
+                        <div class="card-header">
+
+                            <div class="d-flex justify-content-between align-items-center">
+
+                                <h4 class="mb-0">
+                                    @squad.Name
+                                </h4>
+
+                                <span class="badge bg-primary">
+                                    @squad.Credits crediti
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CARD BODY -->
+                        <div class="card-body">
+
+                            <p class="mb-3">
+
+                                <strong>👤 Presidente:</strong>
+
+                                @squad.President
+
+                            </p>
+
+
+                            <h6 class="mb-3">
+                                Rosa
+                            </h6>
+
+
+                            <div class="row text-center">
+
+                                <div class="col-3">
+
+                                    <div class="border rounded p-2">
+
+                                        <strong class="d-block">
+                                            @squad.NumGk
+                                        </strong>
+
+                                        <small>
+                                            Portieri
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-3">
+
+                                    <div class="border rounded p-2">
+
+                                        <strong class="d-block">
+                                            @squad.NumDef
+                                        </strong>
+
+                                        <small>
+                                            Difensori
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-3">
+
+                                    <div class="border rounded p-2">
+
+                                        <strong class="d-block">
+                                            @squad.NumMid
+                                        </strong>
+
+                                        <small>
+                                            Centroc.
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-3">
+
+                                    <div class="border rounded p-2">
+
+                                        <strong class="d-block">
+                                            @squad.NumStr
+                                        </strong>
+
+                                        <small>
+                                            Attacc.
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CARD FOOTER -->
+                        <div class="card-footer">
+
+                            <div class="d-flex gap-2">
+
+                                <a asp-controller="SquadsPage"
+                                   asp-action="Details"
+                                   asp-route-id="@squad.Id"
+                                   class="btn btn-primary flex-grow-1">
+
+                                    👀 Visualizza rosa
+
+                                </a>
+
+
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <form asp-controller="SquadsPage"
+                                          asp-action="Delete"
+                                          asp-route-id="@squad.Id"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-danger"
+                                                onclick="return confirm('Sei sicuro di voler eliminare questo partecipante?');">
+
+                                            🗑️
+
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</div>

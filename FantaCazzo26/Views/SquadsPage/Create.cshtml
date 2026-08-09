@@ -1,0 +1,128 @@
+@model FantaCazzo26.Models.ViewModels.CreateSquadViewModel
+
+@{
+    ViewData["Title"] = "Aggiungi partecipante";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h1>➕ Aggiungi partecipante</h1>
+
+            <p class="text-muted">
+                Inserisci i dati del nuovo partecipante.
+            </p>
+        </div>
+
+        <a asp-controller="SquadsPage"
+           asp-action="Index"
+           class="btn btn-secondary">
+            ← Torna ai partecipanti
+        </a>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <form asp-controller="SquadsPage"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- PARTECIPANTE -->
+
+                <div class="mb-3">
+
+                    <label asp-for="President"
+                           class="form-label">
+                        Nome partecipante
+                    </label>
+
+                    <input asp-for="President"
+                           class="form-control"
+                           placeholder="Es. Federico" />
+
+                    <span asp-validation-for="President"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- SQUADRA -->
+
+                <div class="mb-3">
+
+                    <label asp-for="Name"
+                           class="form-label">
+                        Nome squadra
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Es. FantaCazzo FC" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- CREDITI -->
+
+                <div class="mb-4">
+
+                    <label asp-for="Credits"
+                           class="form-label">
+                        Crediti iniziali
+                    </label>
+
+                    <input asp-for="Credits"
+                           type="number"
+                           class="form-control"
+                           min="1" />
+
+                    <span asp-validation-for="Credits"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <div class="d-flex gap-2">
+
+                    <a asp-controller="SquadsPage"
+                       asp-action="Index"
+                       class="btn btn-secondary">
+                        Annulla
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-success">
+                        ➕ Crea partecipante
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

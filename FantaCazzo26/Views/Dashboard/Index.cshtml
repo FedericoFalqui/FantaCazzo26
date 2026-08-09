@@ -51,13 +51,6 @@
     </div>
     
     <!-- STATISTICHE -->
-    <a class="btn btn-outline-primary"
-       asp-controller="PlayersPage"
-       asp-action="Index">
-
-        Lista giocatori
-
-    </a>
     <div class="row mb-4">
 
 
@@ -68,19 +61,24 @@
                 <div class="card-body text-center">
 
                     <h5>
-                        Giocatori caricati
+                        ⚽ Giocatori
                     </h5>
 
-                    <h2>
-                        @Model.TotalPlayers
-                    </h2>
+                    <div class="mt-3">
+
+                        <a asp-controller="PlayersPage"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            📋 Lista giocatori
+                        </a>
+
+                    </div>
 
                 </div>
 
             </div>
 
         </div>
-
 
 
         <div class="col-md-4">
@@ -90,12 +88,31 @@
                 <div class="card-body text-center">
 
                     <h5>
-                        Partecipanti
+                        👥 Partecipanti
                     </h5>
 
                     <h2>
                         @Model.TotalTeams
                     </h2>
+
+                    <div class="d-flex justify-content-center gap-2 mt-3">
+
+                        <a asp-controller="SquadsPage"
+                           asp-action="Index"
+                           class="btn btn-primary">
+                            👥 Visualizza
+                        </a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="SquadsPage"
+                               asp-action="Create"
+                               class="btn btn-success">
+                                ➕ Aggiungi
+                            </a>
+                        }
+
+                    </div>
 
                 </div>
 

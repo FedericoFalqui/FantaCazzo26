@@ -78,12 +78,105 @@
                 <td>
                     @if(User.IsInRole("Admin"))
                     {
-                        <button class="btn btn-success btn-sm">
-                            Acquista
-                        </button>
-                        <button class="btn btn-danger btn-sm">
-                            Elimina
-                        </button>
+                        <button type="button" class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#buyModal-@player.Id">
+Acquista
+</button>
+
+<div class="modal fade" id="buyModal-@player.Id" tabindex="-1" aria-hidden="true">
+
+<div class="modal-dialog">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h5 class="modal-title">
+                Acquista @player.Name
+            </h5>
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+            </button>
+
+        </div>
+
+        <form asp-controller="PlayersPage"
+              asp-action="Buy"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="modal-body">
+
+                <input type="hidden"
+                       name="playerId"
+                       value="@player.Id" />
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Squadra
+                    </label>
+
+                    <select name="teamId"
+                            class="form-select"
+                            required>
+
+                        <option value="">
+                            Seleziona squadra
+                        </option>
+
+                        @foreach (var squad in Model.Squads)
+                        {
+                            <option value="@squad.Id">
+                                @squad.Name
+                            </option>
+                        }
+
+                    </select>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Prezzo di acquisto
+                    </label>
+
+                    <input type="number"
+                           name="acquisitionPrice"
+                           class="form-control"
+                           min="1"
+                           required />
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal">
+                    Annulla
+                </button>
+
+                <button type="submit"
+                        class="btn btn-success">
+                    💰 Acquista
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</div>
+                        
                     }
                     else
                     {
