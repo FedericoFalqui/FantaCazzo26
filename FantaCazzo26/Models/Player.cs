@@ -19,6 +19,8 @@ public class Player
     public string Squad { get; set; } = string.Empty;
 
     public int SuggestedPrice { get; set; }
+    
+    public int IdApp { get; set; }
 
     public bool Sold { get; set; }
 }

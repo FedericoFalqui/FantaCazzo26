@@ -28,7 +28,8 @@ public class SquadsPageController : Controller
             NumDef = s.NumDef,
             NumMid = s.NumMid,
             NumStr = s.NumStr,
-            Credits = s.Credits
+            Credits = s.Credits,
+            Acquisitions = s.Acquisitions.ToList()
         }).ToList();
 
         return View(model);

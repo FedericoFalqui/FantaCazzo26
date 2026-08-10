@@ -1,3 +1,4 @@
+using System.Text;
 using FantaCazzo26.Data;
 using FantaCazzo26.Enums;
 using FantaCazzo26.Models;
@@ -276,5 +277,46 @@ namespace FantaCazzo26.Services
                 ))
                 .ToList();
         }
+        
+        public async Task<byte[]> ExportAcquisitionsCsv()
+        {
+            var acquisitions = await _context.Acquisitions
+                    .Include(a => a.Squad)
+                    .Include(a => a.Player)
+                    .OrderBy(a => a.Squad.President)
+                    .ThenBy(a => a.Id)
+                    .ToListAsync();
+            
+            var csv = new StringBuilder();
+
+            string? currentPresident = null;
+            
+            csv.AppendLine("$\t$\t$");
+
+            foreach (var acquisition in acquisitions)
+            {
+                string president = acquisition.Squad.President;
+
+                // Se cambia squadra/presidente,
+                // inserisce la riga separatrice
+                if (currentPresident != null &&
+                    currentPresident != president)
+                {
+                    csv.AppendLine("$\t$\t$");
+                }
+
+                csv.AppendLine(
+                    $"{president}\t" +
+                    $"{acquisition.Player.IdApp}\t" +
+                    $"{acquisition.AcquisitionPrice}"
+                );
+
+                currentPresident = president;
+            }
+
+            return Encoding.UTF8.GetBytes(csv.ToString());
+        }
+
+
     }
 }

@@ -55,6 +55,9 @@ namespace FantaCazzo26.Migrations
 
                     MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
 
+                    b.Property<int>("IdApp")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("longtext");
@@ -123,7 +126,7 @@ namespace FantaCazzo26.Migrations
                         .IsRequired();
 
                     b.HasOne("FantaCazzo26.Models.Squad", "Squad")
-                        .WithMany()
+                        .WithMany("Acquisitions")
                         .HasForeignKey("SquadId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -131,6 +134,11 @@ namespace FantaCazzo26.Migrations
                     b.Navigation("Player");
 
                     b.Navigation("Squad");
+                });
+
+            modelBuilder.Entity("FantaCazzo26.Models.Squad", b =>
+                {
+                    b.Navigation("Acquisitions");
                 });
 #pragma warning restore 612, 618
         }

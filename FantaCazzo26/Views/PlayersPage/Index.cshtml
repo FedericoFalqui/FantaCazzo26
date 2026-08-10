@@ -2,9 +2,19 @@
 
 
 <div class="container mt-4">
-    <h1>
-        ⚽ Lista giocatori
-    </h1>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="mb-0">
+            ⚽ Lista giocatori
+        </h1>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-secondary">
+            ← Dashboard
+        </a>
+
+    </div>
     <form method="get"
           asp-action="Index">
         <div class="input-group mb-4">
@@ -129,9 +139,24 @@ Acquista
 
                         @foreach (var squad in Model.Squads)
                         {
-                            <option value="@squad.Id">
-                                @squad.Name
-                            </option>
+                            bool canBuy = player.Role switch
+                            {
+                                "P" => squad.NumGk < 3,
+                                "D" => squad.NumDef < 8,
+                                "C" => squad.NumMid < 8,
+                                "A" => squad.NumStr < 6,
+                                _ => false
+                            };
+
+                            canBuy = canBuy && squad.Credits >= player.SuggestedPrice;
+
+                            if (canBuy)
+                            {
+                                <option value="@squad.Id">
+                                    @squad.Name
+                                </option>
+                            }
+
                         }
 
                     </select>

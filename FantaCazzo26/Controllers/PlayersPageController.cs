@@ -22,7 +22,9 @@ public class PlayersPageController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(string? search)
     {
-        var query = _context.Players.AsQueryable();
+        var query = _context.Players
+            .Where(p => !p.Sold)
+            .AsQueryable();
 
         if (!string.IsNullOrEmpty(search))
         {

@@ -9,5 +9,7 @@ namespace FantaCazzo26.Services.Interfaces
         Task SellPlayer(long playerId);
 
         Task<List<TeamResponse>?> GetFullTeam(long teamId);
+        
+        Task<byte[]> ExportAcquisitionsCsv();
     }
 }

@@ -36,8 +36,12 @@ public class SquadsService : ISquadsService
 
     public async Task<List<Squad>> GetAll()
     {
-        return await _context.Squads.ToListAsync();
+        return await _context.Squads
+            .Include(s => s.Acquisitions)
+            .ThenInclude(a => a.Player)
+            .ToListAsync();
     }
+
 
     public async Task<Squad?> FindById(long id)
     {

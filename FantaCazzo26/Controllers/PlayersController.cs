@@ -29,22 +29,7 @@ namespace FantaCazzo26.Controllers{
 
 
                 List<Player> players = await _playersService.LoadPlayers(file);
-
-
-                /*if (players.Count > 0)
-                {
-                    return Ok(new
-                    {
-                        message = "Giocatori caricati con successo",
-                        count = players.Count
-                    });
-                }
-
-
-                return Ok(new
-                {
-                    message = "Non è stato letto niente"
-                });*/
+                
                 TempData["Success"] = 
                     $"Caricati {players.Count} giocatori";
 

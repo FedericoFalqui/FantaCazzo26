@@ -1,218 +1,191 @@
 @model List<FantaCazzo26.Models.ViewModels.SquadViewModel>
 
-<div class="container mt-4">
+<!-- HEADER -->
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex justify-content-between align-items-center mb-4">
 
-        <div>
-            <h1>👥 Partecipanti</h1>
-            <p class="text-muted">
-                Gestione delle squadre del fantacalcio
-            </p>
-        </div>
+<div>
+    <h1>👥 Partecipanti</h1>
 
-        <div>
+    <p class="text-muted">
+        Gestione delle squadre del fantacalcio
+    </p>
+</div>
 
-            <a asp-controller="Dashboard"
-               asp-action="Index"
-               class="btn btn-secondary">
-                ← Dashboard
-            </a>
+<div>
 
-            @if (User.IsInRole("Admin"))
-            {
-                <a asp-controller="SquadsPage"
-                   asp-action="Create"
-                   class="btn btn-success">
-                    ➕ Aggiungi partecipante
-                </a>
-            }
+    <a asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-secondary">
+        ← Dashboard
+    </a>
 
-        </div>
-
-    </div>
-
-
-    <!-- MESSAGGIO -->
-    @if (TempData["Success"] != null)
+    @if (User.IsInRole("Admin"))
     {
-        <div class="alert alert-success alert-dismissible fade show"
-             role="alert">
+        <a asp-controller="Acquisition" asp-action="ExportCsv" class="btn btn-primary">
+            📥 Esporta rose
+        </a>
 
-            @TempData["Success"]
+        <a asp-controller="SquadsPage"
+           asp-action="Create"
+           class="btn btn-success">
+            ➕ Aggiungi partecipante
+        </a>
 
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert">
-            </button>
-
-        </div>
     }
 
+</div>
 
-    <!-- PARTECIPANTI -->
-    @if (Model.Count == 0)
+</div>
+
+<!-- MESSAGGI -->
+
+@if (TempData["Success"] != null)
+{ <div class="alert alert-success alert-dismissible fade show"
+      role="alert">
+
+    @TempData["Success"]
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert">
+    </button>
+
+</div>
+
+
+}
+
+@if (TempData["Error"] != null)
+{ <div class="alert alert-danger alert-dismissible fade show"
+      role="alert">
+
+    @TempData["Error"]
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert">
+    </button>
+
+</div>
+}
+
+<!-- PARTECIPANTI -->
+
+@if (Model.Count == 0)
+{ <div class="alert alert-info">
+Non ci sono ancora partecipanti. </div>
+}
+else
+{ <div class="row g-4">
+
+    @foreach (var squad in Model)
     {
-        <div class="alert alert-info">
-            Non ci sono ancora partecipanti.
-        </div>
-    }
-    else
-    {
+        <div class="col-md-6 col-lg-4">
 
-        <div class="row g-4">
+            <div class="card shadow-sm h-100">
 
-            @foreach (var squad in Model)
-            {
+                <!-- CARD HEADER -->
 
-                <div class="col-md-6 col-lg-4">
+                <div class="card-header">
 
-                    <div class="card shadow-sm h-100">
+                    <div class="d-flex justify-content-between align-items-center">
 
-                        <!-- CARD HEADER -->
-                        <div class="card-header">
+                        <h4 class="mb-0">
+                            @squad.Name
+                        </h4>
 
-                            <div class="d-flex justify-content-between align-items-center">
+                        <span class="badge bg-primary">
+                            @squad.Credits crediti
+                        </span>
 
-                                <h4 class="mb-0">
-                                    @squad.Name
-                                </h4>
+                    </div>
 
-                                <span class="badge bg-primary">
-                                    @squad.Credits crediti
-                                </span>
+                </div>
+
+
+                <!-- CARD BODY -->
+
+                <div class="card-body">
+
+                    <p class="mb-3">
+
+                        <strong>👤 Presidente:</strong>
+
+                        @squad.President
+
+                    </p>
+
+
+                    <h6 class="mb-3">
+                        Rosa
+                    </h6>
+
+
+                    <div class="row text-center">
+
+                        <div class="col-3">
+
+                            <div class="border rounded p-2">
+
+                                <strong class="d-block">
+                                    @squad.NumGk
+                                </strong>
+
+                                <small>
+                                    Portieri
+                                </small>
 
                             </div>
 
                         </div>
 
 
-                        <!-- CARD BODY -->
-                        <div class="card-body">
+                        <div class="col-3">
 
-                            <p class="mb-3">
+                            <div class="border rounded p-2">
 
-                                <strong>👤 Presidente:</strong>
+                                <strong class="d-block">
+                                    @squad.NumDef
+                                </strong>
 
-                                @squad.President
-
-                            </p>
-
-
-                            <h6 class="mb-3">
-                                Rosa
-                            </h6>
-
-
-                            <div class="row text-center">
-
-                                <div class="col-3">
-
-                                    <div class="border rounded p-2">
-
-                                        <strong class="d-block">
-                                            @squad.NumGk
-                                        </strong>
-
-                                        <small>
-                                            Portieri
-                                        </small>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="col-3">
-
-                                    <div class="border rounded p-2">
-
-                                        <strong class="d-block">
-                                            @squad.NumDef
-                                        </strong>
-
-                                        <small>
-                                            Difensori
-                                        </small>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="col-3">
-
-                                    <div class="border rounded p-2">
-
-                                        <strong class="d-block">
-                                            @squad.NumMid
-                                        </strong>
-
-                                        <small>
-                                            Centroc.
-                                        </small>
-
-                                    </div>
-
-                                </div>
-
-
-                                <div class="col-3">
-
-                                    <div class="border rounded p-2">
-
-                                        <strong class="d-block">
-                                            @squad.NumStr
-                                        </strong>
-
-                                        <small>
-                                            Attacc.
-                                        </small>
-
-                                    </div>
-
-                                </div>
+                                <small>
+                                    Difensori
+                                </small>
 
                             </div>
 
                         </div>
 
 
-                        <!-- CARD FOOTER -->
-                        <div class="card-footer">
+                        <div class="col-3">
 
-                            <div class="d-flex gap-2">
+                            <div class="border rounded p-2">
 
-                                <a asp-controller="SquadsPage"
-                                   asp-action="Details"
-                                   asp-route-id="@squad.Id"
-                                   class="btn btn-primary flex-grow-1">
+                                <strong class="d-block">
+                                    @squad.NumMid
+                                </strong>
 
-                                    👀 Visualizza rosa
+                                <small>
+                                    Centroc.
+                                </small>
 
-                                </a>
+                            </div>
+
+                        </div>
 
 
-                                @if (User.IsInRole("Admin"))
-                                {
-                                    <form asp-controller="SquadsPage"
-                                          asp-action="Delete"
-                                          asp-route-id="@squad.Id"
-                                          method="post">
+                        <div class="col-3">
 
-                                        @Html.AntiForgeryToken()
+                            <div class="border rounded p-2">
 
-                                        <button type="submit"
-                                                class="btn btn-danger"
-                                                onclick="return confirm('Sei sicuro di voler eliminare questo partecipante?');">
+                                <strong class="d-block">
+                                    @squad.NumStr
+                                </strong>
 
-                                            🗑️
-
-                                        </button>
-
-                                    </form>
-                                }
+                                <small>
+                                    Attacc.
+                                </small>
 
                             </div>
 
@@ -222,10 +195,199 @@
 
                 </div>
 
-            }
+
+                <!-- CARD FOOTER -->
+
+                <div class="card-footer">
+
+                    <div class="d-flex gap-2">
+
+                        <!-- VISUALIZZA ROSA -->
+
+                        <button type="button"
+                                class="btn btn-primary flex-grow-1"
+                                data-bs-toggle="modal"
+                                data-bs-target="#squadModal-@squad.Id">
+
+                            👀 Visualizza rosa
+
+                        </button>
+
+
+                        <!-- ELIMINA -->
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form asp-controller="SquadsPage"
+                                  asp-action="Delete"
+                                  asp-route-id="@squad.Id"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-danger"
+                                        onclick="return confirm('Sei sicuro di voler eliminare questo partecipante?');">
+
+                                    🗑️
+
+                                </button>
+
+                            </form>
+                        }
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODAL ROSA -->
+
+            <div class="modal fade"
+                 id="squadModal-@squad.Id"
+                 tabindex="-1"
+                 aria-labelledby="squadModalLabel-@squad.Id"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-lg">
+
+                    <div class="modal-content">
+
+                        <!-- MODAL HEADER -->
+
+                        <div class="modal-header">
+
+                            <div>
+
+                                <h5 class="modal-title"
+                                    id="squadModalLabel-@squad.Id">
+
+                                    👥 @squad.Name
+
+                                </h5>
+
+                                <small class="text-muted">
+
+                                    Presidente:
+                                    <strong>
+                                        @squad.President
+                                    </strong>
+
+                                </small>
+
+                            </div>
+
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal">
+                            </button>
+
+                        </div>
+
+
+                        <!-- MODAL BODY -->
+
+                        <div class="modal-body">
+
+                            @if (squad.Acquisitions != null &&
+                                 squad.Acquisitions.Any())
+                            {
+                                <table class="table table-striped">
+
+                                    <thead>
+
+                                    <tr>
+
+                                        <th>
+                                            Giocatore
+                                        </th>
+
+                                        <th>
+                                            Ruolo
+                                        </th>
+
+                                        <th>
+                                            Prezzo acquisto
+                                        </th>
+
+                                    </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                    @foreach (var acquisition in squad.Acquisitions)
+                                    {
+                                        <tr>
+
+                                            <td>
+                                                @acquisition.Player.Name
+                                            </td>
+
+                                            <td>
+                                                @acquisition.Player.Role
+                                            </td>
+
+                                            <td>
+                                                @acquisition.AcquisitionPrice
+                                                crediti
+                                            </td>
+
+                                        </tr>
+                                    }
+
+                                    </tbody>
+
+                                </table>
+                            }
+                            else
+                            {
+                                <div class="alert alert-info mb-0">
+
+                                    Nessun giocatore acquistato.
+
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- MODAL FOOTER -->
+
+                        <div class="modal-footer">
+
+                            <div class="me-auto">
+
+                                💰
+                                <strong>
+                                    @squad.Credits
+                                </strong>
+                                crediti disponibili
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+
+                                Chiudi
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
 
         </div>
-
     }
 
 </div>
+
+}

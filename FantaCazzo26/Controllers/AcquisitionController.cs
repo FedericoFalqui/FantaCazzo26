@@ -1,5 +1,6 @@
 using FantaCazzo26.Models;
 using FantaCazzo26.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FantaCazzo26.Controllers
@@ -92,5 +93,18 @@ namespace FantaCazzo26.Controllers
 
             return NotFound();
         }
+        
+        [HttpGet("export-csv")]
+        public async Task<IActionResult> ExportCsv()
+        {
+            var csv = await _acquisitionService.ExportAcquisitionsCsv();
+
+            return File(
+                    csv,
+                    "text/csv",
+                    "rose.csv"
+                );
+        }
+
     }
 }

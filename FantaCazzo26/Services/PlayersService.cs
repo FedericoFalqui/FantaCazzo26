@@ -49,6 +49,7 @@ namespace FantaCazzo26.Services
                     Name = riga[1],
                     Squad = riga[2],
                     SuggestedPrice = int.Parse(riga[3]),
+                    IdApp = int.Parse(riga[4]),
                     Sold = false
                 };
 
