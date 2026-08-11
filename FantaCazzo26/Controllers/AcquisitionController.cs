@@ -21,6 +21,7 @@ namespace FantaCazzo26.Controllers
 
 
         [HttpPost("add-player-to-team")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> BuyPlayer(
             [FromQuery] long playerId,
             [FromQuery] long teamId,
@@ -42,9 +43,7 @@ namespace FantaCazzo26.Controllers
             }
             catch(Exception e)
             {
-                return BadRequest(
-                    "Errore durante l'acquisto"
-                );
+                return BadRequest(new { message = e.Message });
             }
             
         }
@@ -53,6 +52,7 @@ namespace FantaCazzo26.Controllers
 
 
         [HttpDelete("sell-player/{playerId}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> SellPlayer(
             [FromRoute] long playerId)
         {
@@ -64,11 +64,9 @@ namespace FantaCazzo26.Controllers
                     "Giocatore svincolato con successo"
                 );
             }
-            catch(Exception)
+            catch(Exception e)
             {
-                return BadRequest(
-                    "Errore durante lo svincolamento"
-                );
+                return BadRequest(new { message = e.Message });
             }
         }
 

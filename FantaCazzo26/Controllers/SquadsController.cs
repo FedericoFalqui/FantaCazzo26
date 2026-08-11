@@ -1,5 +1,6 @@
 using FantaCazzo26.Models;
 using FantaCazzo26.Services.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FantaCazzo26.Controllers;
@@ -22,6 +23,7 @@ public class SquadsController : ControllerBase
     }
 
     [HttpPost("add-team")]
+    [Authorize(Roles = "Admin")]
     public async Task<ActionResult<Squad>> AddTeam(
         string name,
         string president,
@@ -33,6 +35,7 @@ public class SquadsController : ControllerBase
     }
 
     [HttpDelete("delete-team/{id}")]
+    [Authorize(Roles = "Admin")]
     public async Task<IActionResult> Delete(long id)
     {
         await _service.DeleteTeam(id);
