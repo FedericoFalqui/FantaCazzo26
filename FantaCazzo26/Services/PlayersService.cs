@@ -39,7 +39,7 @@ namespace FantaCazzo26.Services
                 string[] riga = linea.Split(';');
 
 
-                if (riga.Length < 4)
+                if (riga.Length < 5)
                     continue;
 
 

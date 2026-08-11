@@ -47,6 +47,7 @@ public class PlayersPageController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Buy(
         long playerId,

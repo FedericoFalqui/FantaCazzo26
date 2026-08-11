@@ -28,6 +28,9 @@ public class AccountController : Controller
     [HttpPost]
     public async Task<IActionResult> Login(LoginViewModel model)
     {
+        if (!ModelState.IsValid)
+            return View(model);
+
         var username = _configuration["Admin:Username"];
         var password = _configuration["Admin:Password"];
 

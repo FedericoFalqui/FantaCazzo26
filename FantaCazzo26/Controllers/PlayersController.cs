@@ -1,4 +1,5 @@
 using FantaCazzo26.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using FantaCazzo26.Services;
 using FantaCazzo26.Services.Interfaces;
@@ -17,6 +18,7 @@ namespace FantaCazzo26.Controllers{
 
 
         [HttpPost("load-players")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> LoadPlayers(IFormFile file)
         {
             try
@@ -74,6 +76,7 @@ namespace FantaCazzo26.Controllers{
 
 
         [HttpDelete("delete-all")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteAllPlayers()
         {
             await _playersService.DeleteAllPlayers();

@@ -42,6 +42,7 @@ public class SquadsPageController : Controller
     }
 
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CreateSquadViewModel model)
     {
@@ -63,6 +64,7 @@ public class SquadsPageController : Controller
     }
     
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Delete(long id)
     {
